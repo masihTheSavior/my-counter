@@ -1,27 +1,33 @@
-import { useState } from "react";
-import "./App.css";
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Register from "./pages/Register";
+import Login from "./pages/Login";
+import Dashboard  from "./pages/Dashboard";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <div className="container">
-      <h1>My Counter</h1>
+    <Routes>
 
-      <h2>{count}</h2>
+      <Route
+        path="/"
+        element={<Navigate to="/register" />}
+      />
 
-      <button onClick={() => setCount(count + 1)}>
-        Increase
-      </button>
+      <Route
+        path="/register"
+        element={<Register />}
+      />
 
-      <button onClick={() => setCount(count - 1)}>
-        Decrease
-      </button>
+      <Route
+        path="/login"
+        element={<Login />}
+      />
+      <Route 
+        path="/dashboard"
+        element = {<Dashboard />}
+      />
 
-      <button onClick={() => setCount(0)}>
-        Reset
-      </button>
-    </div>
+    </Routes>
   );
 }
 
